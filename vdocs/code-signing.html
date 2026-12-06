@@ -1,8 +1,9 @@
 <h1 id="关于代码签名">关于代码签名</h1>
-<p>Vantage 是免费、开源软件，没有购买商业代码签名证书。因此 Windows 和 macOS 在首次运行时可能显示安全提示。这不是病毒，也不影响使用。下面是各系统的处理方式。</p>
+<p>Vantage 是自由软件，不只是开源软件——你可以用、可以改、也可以再分发。项目不大，参与的人也不多，所以有些地方还比较糙，见谅。</p>
+<p>Windows 和 macOS 会检查签名。说白了，我们没交保护费（商业代码签名证书），系统就会拦一下。这不是病毒，也不影响使用。下面是各系统的放行方法。</p>
 <h2 id="windows">Windows</h2>
 <p><strong>现象</strong></p>
-<p>首次运行安装包时，可能出现「未知发布者」或「Windows 已保护你的电脑」。</p>
+<p>首次运行安装包时，可能提示「未知发布者」或「Windows 已保护你的电脑」。</p>
 <p><strong>处理</strong></p>
 <ol>
 <li>解除锁定（推荐）：右键安装包 → 属性 → 勾选「解除锁定」→ 确定。</li>
@@ -10,12 +11,13 @@
 <li>如果出现 UAC 提示「是否允许此应用对你的设备进行更改」：点击「是」。</li>
 </ol>
 <p><strong>说明</strong></p>
-<p>Vantage 没有购买商业代码签名证书，所以 Windows 无法验证发布者。后续如果接入签名，会在此页更新。</p>
+<p>没买商业代码签名证书，Windows 认不出发布者。哪天项目有钱了，可能去交这笔保护费；在那之前，按上面放行就行。</p>
 <h2 id="macos">macOS</h2>
 <p><strong>现象</strong></p>
-<p>macOS 版本未签名、未公证。首次打开时可能提示「已损坏，无法打开」或「无法验证开发者」。</p>
+<p>macOS 版本也没签名、没公证，所以系统会提示「已损坏，无法打开」或「无法验证开发者」。</p>
 <p><strong>处理</strong></p>
-<p>方法一（推荐）：</p>
+<p>先试方法一；如果系统仍然提示「已损坏」，用方法二。</p>
+<p>方法一：</p>
 <ol>
 <li>打开「访达」→「应用程序」，找到 Vantage。</li>
 <li>右键 Vantage →「打开」。</li>
@@ -31,11 +33,21 @@
 <pre><code class="language-bash">xattr -dr com.apple.quarantine /Applications/Vantage.app
 </code></pre>
 <p><strong>说明</strong></p>
-<p>macOS 版本没有 Apple Developer 签名和公证，所以系统无法验证开发者。安装包来自 GitHub Releases，SHA256 可在发布页核对。</p>
+<p>没交 Apple 的保护费，所以系统不认。安装包在 GitHub Releases，SHA256 可以对一下。</p>
 <h2 id="linux">Linux</h2>
-<p>Linux 不使用代码签名，而是用 GPG 校验安装包和软件源：</p>
+<p>Linux 不靠代码签名，靠 GPG 校验安装包和软件源：</p>
 <ul>
 <li>deb / rpm 仓库：通过 GPG 公钥验证（见 <a href="docs.html#linux-repos">Linux 安装教程</a>）。</li>
 <li>AppImage / tar.gz：附带 <code>.asc</code> 分离签名，可用公钥校验。</li>
 </ul>
 <p>公钥文件：<code>vantage-archive-keyring.asc</code>（各安装教程中均给出链接）。</p>
+<h2 id="欢迎参与">欢迎参与</h2>
+<p>Vantage 是自由软件，但目前参与开发的人还不多，很多地方是靠用户反馈一点点磨出来的。</p>
+<p>不用会写代码也能参与：</p>
+<ul>
+<li>提建议、提意见</li>
+<li>报 bug</li>
+<li>点个 star</li>
+<li>告诉朋友有这个东西</li>
+</ul>
+<p>这些都算参与。点 star 是最省事的一种。仓库：<a href="https://github.com/asystech-chen/Vantage">asystech-chen/Vantage</a></p>
