@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Vantage 是基于 Firefox ESR 的中文定制浏览器：中文界面、国产 AI 侧栏、多线程下载，不遥测、不捆绑、不弹广告。">
-    <title>Vantage - 装好就能用的 Firefox</title>
+    <meta name="description" content="Vantage 是基于 Firefox ESR 的浏览器。针对中文用户和国内网络环境做了调整，支持多线程下载、网站兼容，以及 Windows、Linux 和龙芯安装包。隐私保护，无遥测。">
+    <title>Vantage - 基于 Firefox 的中文浏览器</title>
     <link rel="icon" href="../img/vantage.webp" type="image/png">
     <link rel="stylesheet" href="../css/global.css?v=202611122115">
-    <script src="../js/global.js?v=202611281641" defer></script>
+    <script src="../js/global.js?v=202612062320" defer></script>
     <style>
         .lite-strip { padding: 0 20px; }
         .lite-strip a { display: flex; align-items: center; gap: 24px; max-width: 1050px; margin: 0 auto; padding: 22px 28px; color: #111; background: #fff; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 4px 20px -5px rgba(0,0,0,0.03); transition: all 0.3s ease; }
@@ -23,7 +23,12 @@
         .hero-sub2 { margin: 18px auto 0 !important; max-width: 680px; font-size: 1.02rem !important; line-height: 1.7 !important; color: #475569 !important; letter-spacing: 0 !important; font-weight: 400 !important; text-shadow: none !important; }
         .hero-fine { margin: 12px auto 0 !important; font-size: 0.8rem !important; color: #94a3b8 !important; letter-spacing: 0 !important; font-weight: 400 !important; text-shadow: none !important; }
         .note-lines { max-width: 1050px; margin: 26px auto 0; text-align: center; font-size: 0.9rem; color: #64748b; line-height: 1.9; }
+        .features.four { grid-template-columns: repeat(2, 1fr); }
+        .feature-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 40px; max-width: 900px; margin: 0 auto; text-align: left; }
+        .feature-item h3 { font-size: 1rem; margin: 0 0 6px; color: #0f172a; }
+        .feature-item p { font-size: 0.9rem; line-height: 1.7; color: var(--text-sub); margin: 0; }
         @media (max-width: 760px) {
+            .features.four, .feature-list { grid-template-columns: 1fr; }
             .lite-strip a { gap: 14px; padding: 18px 20px; }
             .lite-strip .kicker { display: none; }
         }
@@ -41,8 +46,8 @@
         <div class="bg-watermark" id="parallax-bg"></div>
         <img src="../img/icon.svg" alt="Vantage 图标" class="hero-v-img">
         <h1>Vantage</h1>
-        <p style="font-size:1.5rem;font-weight:700;color:#0f172a;letter-spacing:0;text-shadow:none;margin-top:6px;">装完就能用，用完不添乱</p>
-        <p class="hero-sub2">中文界面、国产 AI、多线程下载。不遥测、不捆绑、不弹广告。</p>
+        <p style="font-size:1.5rem;font-weight:700;color:#0f172a;letter-spacing:0;text-shadow:none;margin-top:6px;">更易用 · 更可控</p>
+        <p class="hero-sub2">自带多线程下载。Windows · Linux · macOS · 龙芯。开源免费。</p>
         <div class="hero-badges">
             <span>Firefox ESR 稳定内核</span>
             <span>Windows · Linux · macOS · 龙芯</span>
@@ -70,14 +75,15 @@
             
             <div class="section-title">
                 <h2>为什么是 Vantage</h2>
-                <p>不是又一个隐私浏览器，是把 Firefox 改成中国人日常能用的样子。</p>
+                <p>很多浏览器会收集用户隐私信息，或者强迫用户接受不一定喜欢的功能。</p>
+                <p style="margin-top: 10px;">Vantage 希望改变这一点：把功能的选择权交给用户，而不是强迫用户使用所谓的「先进功能」。</p>
             </div>
 
-            <div class="features">
+            <div class="features four">
                 <div class="f-card">
                     <span class="f-icon">⚡</span>
-                    <h3>下载快</h3>
-                    <p>内置多线程下载，HTTP Range 分片 + 断点续传。不用装 IDM，不用装扩展；服务器不支持分段时自动回退单线程。</p>
+                    <h3>加速下载</h3>
+                    <p>内置多线程下载和断点续传，最多 32 线程。不用装外置下载器或扩展；服务器不支持分段时，自动回退单线程。</p>
                 </div>
                 <div class="f-card">
                     <span class="f-icon">🤖</span>
@@ -85,15 +91,49 @@
                     <p>侧栏直接用 DeepSeek、通义千问、豆包，也能切 ChatGPT / Gemini / Claude。不用开网页，不用装插件。</p>
                 </div>
                 <div class="f-card">
+                    <span class="f-icon">🖱️</span>
+                    <h3>用得顺</h3>
+                    <p>可以在设置里按需打开标签页滚轮切换、双击关闭、中键粘贴，不用改自己的习惯。遇到只认 Chrome 的站点，点一下就能假装自己是 Chrome；也可以用 Chromium 内核的浏览器打开当前页面。</p>
+                </div>
+                <div class="f-card">
                     <span class="f-icon">🀄</span>
-                    <h3>中文顺手</h3>
-                    <p>中文安装器、7 页新手引导、国内 DoH（阿里/腾讯双备）、B站/优酷/腾讯视频等站点兼容处理。装完不用折腾。</p>
+                    <h3>中文友好</h3>
+                    <p>针对中文用户和国内网络环境做了调整：国内 DoH、国产 AI 入口、中文安装器和起始页。装完更顺手。</p>
+                </div>
+            </div>
+
+            <div style="max-width: 900px; margin: 60px auto 0;">
+                <h2 style="font-size: 1.6rem; text-align: center; margin: 0 0 28px;">更多功能</h2>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <h3>Nova 外观</h3>
+                        <p>内置 Nova 外观，也能切回 Firefox 旧版样式。第三方主题不会被覆盖。</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>弹出式侧栏</h3>
+                        <p>鼠标移到窗口左侧，侧栏自动弹出。</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>Chrome 样式查找栏</h3>
+                        <p>用更熟悉的 Chrome 风格查找页面内容。</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>标签休眠</h3>
+                        <p>内存紧张时，自动休眠长期未用的标签，释放内存。</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>右键增强</h3>
+                        <p>复制为 Markdown 链接；Windows 上还可以在 IE 中打开页面。</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>扩展</h3>
+                        <p>支持所有现代 Firefox 扩展，可以直接安装 XPI；签名校验可以在设置里关闭。未来计划兼容一部分 Chrome 扩展。</p>
+                    </div>
                 </div>
             </div>
 
             <div class="note-lines">
-                <div><strong>隐私有底线</strong>：无遥测、无广告、无捆绑；严格跟踪保护与 GPC 默认开启；密码、同步、DRM、WebGL 照常可用。</div>
-                <div><strong>平台</strong>：Windows x64 / ARM64 · Linux x86_64 / ARM64 / LoongArch64 · macOS（未签名）</div>
+                <div><strong>隐私保护 · 无遥测</strong></div>
             </div>
         </div>
 
@@ -106,7 +146,7 @@
         </div>
 
         <div class="legal-footer">
-            <p class="legal-text">Vantage 与 <strong>Librewolf</strong> 或 <strong>Mozilla</strong> 无关。</p>
+            <p class="legal-text">Vantage 与 <strong>Mozilla</strong>、<strong>Firefox</strong> 或 <strong>LibreWolf</strong> 无隶属关系。</p>
         </div>
 
         <div id="app-footer"></div>

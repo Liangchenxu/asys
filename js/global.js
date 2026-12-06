@@ -101,6 +101,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // 获取下载链接数据
         const CURRENT_VERSION = "vd";
+        const MAC_FALLBACK = "https://github.com/asystech-chen/Vantage/releases/latest";
         let linkData = {};
 
         fetch(`${CURRENT_VERSION}.json`)
@@ -217,11 +218,11 @@ document.addEventListener('DOMContentLoaded', function () {
                         btnMac.style.pointerEvents = "auto";
                         btnMac.style.cursor = "pointer";
                     } else {
-                        btnMac.href = "javascript:void(0);";
-                        btnMac.textContent = "暂不提供此版本";
-                        btnMac.style.opacity = "0.4";
-                        btnMac.style.pointerEvents = "none";
-                        btnMac.style.cursor = "not-allowed";
+                        btnMac.href = MAC_FALLBACK;
+                        btnMac.textContent = "前往 GitHub 下载";
+                        btnMac.style.opacity = "1";
+                        btnMac.style.pointerEvents = "auto";
+                        btnMac.style.cursor = "pointer";
                     }
                 }
                 if (macArch && btnMac) { macArch.addEventListener('change', updateMacBtn); updateMacBtn(); } // macOS 卡片已移除时跳过
@@ -273,15 +274,8 @@ document.addEventListener('DOMContentLoaded', function () {
             } else if (ua.indexOf("Mac") !== -1) {
                 smartIcon.textContent = "🍎";
                 // Mac 智能检测联动：如果没有链接则置灰
-                if (linkData.mac_intel_dmg || linkData.mac_apple_dmg) {
-                    smartText.textContent = "下载 Vantage for macOS";
-                    smartBtn.href = linkData.mac_intel_dmg || linkData.mac_apple_dmg || "#";
-                } else {
-                    smartText.textContent = "暂不提供 macOS 版本";
-                    smartBtn.href = "javascript:void(0);";
-                    smartBtn.style.opacity = "0.5";
-                    smartBtn.style.cursor = "not-allowed";
-                }
+                smartText.textContent = "下载 Vantage for macOS（未签名）";
+                smartBtn.href = linkData.mac_intel_dmg || linkData.mac_apple_dmg || MAC_FALLBACK;
             } else if (ua.indexOf("Linux") !== -1 || ua.indexOf("X11") !== -1) {
                 smartIcon.textContent = "🐧";
 
@@ -295,7 +289,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         // 龙芯：软件源未覆盖，提示使用手动下载
                         document.getElementById('linux-loong64-hint').style.display = 'block';
                         smartText.textContent = "下载 Vantage for Linux (loong64)";
-                        smartBtn.href = linkData.linux_loongson_deb || "#";
+                        smartBtn.href = linkData.loong64_deb || "#";
                         smartBtn.style.display = 'inline-flex';
                     } else {
                         // 常规 Linux：隐藏下载按钮区（含 auto-btn-wrapper 的 35px 边距），突出安装引导
@@ -307,7 +301,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     // 兜底：找不到引导区时维持原逻辑
                     if (isLoong) {
                         smartText.textContent = "下载 Vantage for Linux (loong64)";
-                        smartBtn.href = linkData.linux_loongson_deb || "#";
+                        smartBtn.href = linkData.loong64_deb || "#";
                     } else {
                         smartText.textContent = "下载 Vantage for Linux (.deb)";
                         smartBtn.href = linkData.linux_x64_deb || "#";
@@ -393,6 +387,7 @@ function injectCommonComponents() {
         footerContainer.innerHTML = isVantageSite ? `
             <footer>
                 <p>&copy; 2026 ASYS 科技 - Vantage 浏览器项目 · <a href="${vBase}../pc/privacy.html" style="color:inherit;text-decoration:none;border-bottom:1px solid currentColor;">隐私声明</a></p>
+                <p style="font-size: 0.78rem; color: #94a3b8; margin-top: 6px;">Vantage 与 Mozilla、Firefox 或 LibreWolf 无隶属关系。</p>
             </footer>
         ` : `
             <footer>
