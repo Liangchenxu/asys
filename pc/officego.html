@@ -40,8 +40,9 @@
             <p class="hero-desc">从微软官方 CDN 下载官方原版文件，调用微软官方 Click-to-Run 安装；产品、架构、组件和语言都可以自己选，不用再折腾 ODT 和配置文件。</p>
             <div class="hero-actions">
                 <a class="btn-primary" href="https://pan.quark.cn/s/d123e74cca4d" target="_blank" rel="noopener noreferrer">前往网盘下载</a>
+                <a class="btn-ghost" href="https://github.com/asystech-chen/OfficeGO/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
             </div>
-            <p class="hero-meta">单文件 440 KB · 免安装 · 无需 ODT</p>
+            <p class="hero-meta">推荐使用网盘下载 · 单文件 440 KB · 免安装 · 无需 ODT</p>
         </div>
     </section>
 
@@ -65,11 +66,6 @@
                         <div class="label">安装引擎</div>
                         <div class="value">Office Click-to-Run</div>
                     </div>
-                </div>
-                <div class="sha-row">
-                    <span class="label">SHA-256</span>
-                    <code id="sha256">77f68ec457a235f7c73f8f4235287ce150492f85504051866be4aa13ad517555</code>
-                    <button class="copy-btn" id="copySha" type="button">复制</button>
                 </div>
             </div>
         </div>
@@ -196,32 +192,5 @@
         </div>
     </footer>
 
-    <script>
-        document.getElementById('copySha').addEventListener('click', function () {
-            var text = document.getElementById('sha256').textContent.trim();
-            var btn = this;
-            function done() {
-                btn.textContent = '已复制';
-                setTimeout(function () { btn.textContent = '复制'; }, 1600);
-            }
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(done).catch(function () {
-                    fallbackCopy(text, done);
-                });
-            } else {
-                fallbackCopy(text, done);
-            }
-        });
-        function fallbackCopy(text, cb) {
-            var ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand('copy'); cb(); } catch (e) {}
-            document.body.removeChild(ta);
-        }
-    </script>
 </body>
 </html>
